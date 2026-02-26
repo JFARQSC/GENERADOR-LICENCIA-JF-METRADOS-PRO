@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JF Metrados - Generador Oficial</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <style>
+        body { font-family: sans-serif; padding: 20px; background: #1a1a1a; color: white; text-align: center; }
+        .card { background: #2d2d2d; padding: 25px; border-radius: 15px; max-width: 400px; margin: auto; box-shadow: 0 10px 30px rgba(0,0,0,0.5); border: 1px solid #444; }
+        h2 { color: #2ecc71; margin-bottom: 5px; }
+        p { font-size: 13px; color: #bbb; margin-bottom: 20px; }
+        input { width: 100%; padding: 15px; margin: 10px 0; border: none; border-radius: 8px; box-sizing: border-box; font-size: 18px; text-transform: uppercase; background: #444; color: white; text-align: center; }
+        button { width: 100%; padding: 15px; background: #27ae60; color: white; border: none; border-radius: 8px; font-weight: bold; font-size: 16px; cursor: pointer; transition: 0.3s; }
+        button:active { background: #1e8449; transform: scale(0.98); }
+        .result { margin-top: 25px; padding: 20px; background: #222; border-radius: 8px; border: 2px dashed #2ecc71; display: none; }
+        .key { font-family: 'Courier New', monospace; font-size: 24px; color: #2ecc71; letter-spacing: 2px; display: block; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>JF GENERADOR</h2>
+        <p>Generador de Licencias Pro</p>
+        
+        <input type="text" id="idInput" placeholder="ID DEL EQUIPO" autocomplete="off" spellcheck="false">
+        <button onclick="generarClave()">GENERAR LICENCIA</button>
+        
+        <div id="resultadoBox" class="result">
+            <span style="font-size: 12px; color: #888;">CLAVE PARA EL CLIENTE:</span>
+            <strong id="claveGenerada" class="key"></strong>
+        </div>
+    </div>
+
+    <script>
+        function generarClave() {
+            const id = document.getElementById('idInput').value.trim().toUpperCase();
+            if(!id) { alert("Por favor, ingresa el ID"); return; }
+            
+            // SEMILLA MAESTRA IDENTICA AL PLUGIN
+            const semilla = "JF_METRADOS_SECRET_2024_PRO"; 
+            
+            // USAMOS CRYPTO-JS PARA COMPATIBILIDAD TOTAL (iPhone/Android/PC)
+            // Esto replica exactamente lo que hace Ruby en SketchUp
+            const fullHash = CryptoJS.SHA256(id + semilla).toString(CryptoJS.enc.Hex).toUpperCase();
+            
+            // Formato XXXX-XXXX-XXXX (Caracteres 0 al 12 como en el código Ruby)
+            const clave = `${fullHash.substring(0, 4)}-${fullHash.substring(4, 8)}-${fullHash.substring(8, 12)}`;
+            
+            document.getElementById('claveGenerada').innerText = clave;
+            document.getElementById('resultadoBox').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
